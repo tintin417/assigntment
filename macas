@@ -1,0 +1,71 @@
+from tkinter import *
+
+window = Tk()
+window.title("City Sunset with Dancer")
+window.geometry("400x300")
+
+canvas = Canvas(window, width=400, height=300)
+canvas.pack()
+
+# Sky (sunset)
+canvas.create_rectangle(0, 0, 400, 150, fill="#FF8C42")
+
+# Sun
+canvas.create_oval(280, 40, 340, 100, fill="yellow", outline="")
+
+# Buildings (city skyline)
+# Building 1
+canvas.create_rectangle(10, 80, 60, 180, fill="#2C3E50")
+# windows
+for y in range(90, 170, 20):
+    for x in range(15, 55, 15):
+        canvas.create_rectangle(x, y, x+8, y+10, fill="yellow")
+
+# Building 2
+canvas.create_rectangle(70, 60, 120, 180, fill="#34495E")
+for y in range(70, 170, 20):
+    for x in range(75, 115, 15):
+        canvas.create_rectangle(x, y, x+8, y+10, fill="lightblue")
+
+# Building 3
+canvas.create_rectangle(130, 90, 180, 180, fill="#2C3E50")
+for y in range(100, 170, 20):
+    for x in range(135, 175, 15):
+        canvas.create_rectangle(x, y, x+8, y+10, fill="yellow")
+
+# Building 4
+canvas.create_rectangle(290, 70, 340, 180, fill="#34495E")
+for y in range(80, 170, 20):
+    for x in range(295, 335, 15):
+        canvas.create_rectangle(x, y, x+8, y+10, fill="lightblue")
+
+# Road
+canvas.create_rectangle(0, 180, 400, 260, fill="gray")
+
+# Road lines
+for i in range(0, 400, 40):
+    canvas.create_rectangle(i, 215, i+20, 225, fill="white")
+
+# Ground
+canvas.create_rectangle(0, 260, 400, 300, fill="#F4D03F")
+
+# Dancer (stick figure - dynamic pose)
+
+# Head
+canvas.create_oval(180, 150, 195, 165, fill="black")
+
+# Body (leaning)
+canvas.create_line(187, 165, 200, 200, fill="black", width=3)
+
+# Arms (dancing pose)
+canvas.create_line(187, 175, 160, 160, fill="black", width=3)
+canvas.create_line(187, 175, 220, 170, fill="black", width=3)
+
+# Legs (spread/dance move)
+canvas.create_line(200, 200, 170, 230, fill="black", width=3)
+canvas.create_line(200, 200, 230, 220, fill="black", width=3)
+
+# Text
+canvas.create_text(200, 280, text="Macas Dancer", font=("Arial", 12, "bold"))
+
+window.mainloop()
